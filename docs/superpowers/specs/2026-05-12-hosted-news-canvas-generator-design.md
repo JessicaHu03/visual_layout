@@ -32,6 +32,8 @@ The browser page collects article text and sends it to `POST /api/generate`. The
 
 The generation layer uses the OpenAI Agents SDK because the hosted server owns orchestration, state, validation, and future guardrail logic. A direct Responses API implementation is a viable fallback if the Agents SDK is too heavy for the first proof of concept, but the planned implementation should preserve an agent-runner interface so the runtime can be swapped without changing the UI.
 
+The preview should render through iframe `srcDoc` with a restrictive sandbox. V1 may use `sandbox="allow-scripts"` so generated inline interactions work, but it must not grant `allow-same-origin`, `allow-forms`, `allow-popups`, or top-navigation permissions.
+
 ## Components
 
 ### `GeneratePage`
@@ -78,6 +80,20 @@ Responsibilities:
 - Instruct the agent not to use external assets or external scripts.
 - Instruct the agent to provide visible planning notes, not hidden reasoning.
 
+The agent response must be a structured object, not prose or Markdown. The server should normalize it into this shape:
+
+```ts
+type GenerateResult = {
+  summary: string;
+  editorialPlan: string[];
+  interactionPlan: string[];
+  html: string;
+  warnings: string[];
+};
+```
+
+If the model returns fenced JSON or surrounding text, the parser may attempt one conservative extraction pass. If extraction fails, the API should return a generation-format error rather than guessing.
+
 ### `htmlSafety`
 
 A deterministic safety gate for generated HTML.
@@ -91,6 +107,8 @@ Responsibilities:
 - Reject navigation and top-window access.
 - Reject unsupported tags and suspicious event patterns.
 - Return a clear failed rule for user-facing errors.
+
+The safety gate is not a full HTML sanitizer. It is an allowlist validator for generated demos that are already isolated in a sandboxed iframe. The app should fail closed when the validator is unsure.
 
 ## Data Flow
 
