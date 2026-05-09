@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { validateGeneratedHtml } from "@/lib/html-safety";
+
+describe("validateGeneratedHtml", () => {
+  it("accepts standalone inline interactive HTML", () => {
+    const result = validateGeneratedHtml(`
+      <!doctype html>
+      <html>
+        <head><style>button { color: red; }</style></head>
+        <body>
+          <button id="next">Next</button>
+          <script>document.getElementById("next")?.addEventListener("click", () => {});</script>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("rejects external scripts", () => {
+    const result = validateGeneratedHtml(
+      `<script src="https://example.com/app.js"></script>`
+    );
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("external script")
+    });
+  });
+
+  it("rejects network loading attributes", () => {
+    const result = validateGeneratedHtml(
+      `<img src="https://example.com/photo.jpg" alt="">`
+    );
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("network")
+    });
+  });
+
+  it("rejects forms", () => {
+    const result = validateGeneratedHtml(`<form><input name="email"></form>`);
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("forms")
+    });
+  });
+
+  it("rejects storage APIs", () => {
+    const result = validateGeneratedHtml(
+      `<script>localStorage.setItem("x", "y")</script>`
+    );
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("storage")
+    });
+  });
+
+  it("rejects navigation attempts", () => {
+    const result = validateGeneratedHtml(
+      `<script>window.top.location = "https://example.com"</script>`
+    );
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("navigation")
+    });
+  });
+
+  it("rejects unsupported tags", () => {
+    const result = validateGeneratedHtml(`<video src="clip.mp4"></video>`);
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("Unsupported")
+    });
+  });
+});
