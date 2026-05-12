@@ -17,6 +17,22 @@ describe("validateGeneratedHtml", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("accepts safe document metadata", () => {
+    const result = validateGeneratedHtml(`
+      <!doctype html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Story explainer</title>
+        </head>
+        <body><main><h1>Story explainer</h1></main></body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
   it("rejects external scripts", () => {
     const result = validateGeneratedHtml(
       `<script src="https://example.com/app.js"></script>`
@@ -48,6 +64,17 @@ describe("validateGeneratedHtml", () => {
     });
   });
 
+  it("rejects HTTP-equivalent meta tags", () => {
+    const result = validateGeneratedHtml(
+      `<meta http-equiv="refresh" content="0;url=https://example.com">`
+    );
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("HTTP-equivalent")
+    });
+  });
+
   it("rejects storage APIs", () => {
     const result = validateGeneratedHtml(
       `<script>localStorage.setItem("x", "y")</script>`
@@ -62,6 +89,44 @@ describe("validateGeneratedHtml", () => {
   it("rejects navigation attempts", () => {
     const result = validateGeneratedHtml(
       `<script>window.top.location = "https://example.com"</script>`
+    );
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("navigation")
+    });
+  });
+
+  it("accepts local open helpers that do not call popup APIs", () => {
+    const result = validateGeneratedHtml(`
+      <html>
+        <body>
+          <button id="one">Open section</button>
+          <section id="panel" hidden>Details</section>
+          <script>
+            function open(id) {
+              document.getElementById(id)?.removeAttribute("hidden");
+            }
+            document.getElementById("one")?.addEventListener("click", () => open("panel"));
+          </script>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts editorial location labels", () => {
+    const result = validateGeneratedHtml(
+      `<html><body><p>Location = Singapore newsroom</p></body></html>`
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("rejects explicit popup calls", () => {
+    const result = validateGeneratedHtml(
+      `<script>window.open("https://example.com")</script>`
     );
 
     expect(result).toMatchObject({

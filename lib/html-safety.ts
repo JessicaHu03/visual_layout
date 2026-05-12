@@ -37,6 +37,7 @@ const ALLOWED_TAGS = new Set([
   "li",
   "line",
   "main",
+  "meta",
   "nav",
   "ol",
   "p",
@@ -58,6 +59,7 @@ const ALLOWED_TAGS = new Set([
   "text",
   "th",
   "thead",
+  "title",
   "tr",
   "ul"
 ]);
@@ -95,7 +97,8 @@ const FORBIDDEN_PATTERNS = [
     reason: "Generated HTML cannot access top-window navigation."
   },
   {
-    pattern: /\b(?:location|open)\s*(?:=|\()/i,
+    pattern:
+      /\b(?:window|globalThis|self|parent|top)\s*\.\s*open\s*\(|\b(?:window|globalThis|self|parent|top|document)\s*\.\s*location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b/i,
     reason: "Generated HTML cannot trigger navigation or popups."
   },
   {
