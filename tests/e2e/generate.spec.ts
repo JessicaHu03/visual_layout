@@ -30,4 +30,5 @@ test("generates a preview from a mocked API response", async ({ page }) => {
       .frameLocator("iframe[title='Generated interactive preview']")
       .getByText("Interactive explainer")
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: /html source/i })).toBeHidden();
 });

@@ -1,0 +1,250 @@
+import React, { useState } from 'react';
+import { 
+  User, 
+  Home, 
+  TrendingDown, 
+  Flame, 
+  DollarSign, 
+  HeartOff, 
+  Users, 
+  ArrowRightLeft, 
+  AlertTriangle,
+  Info
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('background');
+  const [perspective, setPerspective] = useState('him'); // 'him' or 'her'
+
+  const togglePerspective = () => {
+    setPerspective(prev => prev === 'him' ? 'her' : 'him');
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4 md:p-12 font-sans text-slate-900">
+      <div className="max-w-5xl mx-auto space-y-10">
+        
+        {/* Header Section */}
+        <header className="text-center space-y-4">
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            恋爱、房产与深层的<span className="text-red-600">自尊僵局</span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-xl text-slate-500">
+            当“务实安全感”碰撞“阶层生活方式”，这不仅是买房的分歧，更是原生家庭认知的对决。
+          </p>
+          <div className="flex justify-center gap-2 mt-6">
+            {['background', 'financial', 'conflict'].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-6 py-2 rounded-full font-medium transition-all ${
+                  activeTab === tab 
+                  ? 'bg-slate-900 text-white shadow-lg' 
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                }`}
+              >
+                {tab === 'background' ? '双方背景' : tab === 'financial' ? '财务压力' : '冲突复盘'}
+              </button>
+            ))}
+          </div>
+        </header>
+
+        {/* 1. Background Contrast Tab */}
+        {activeTab === 'background' && (
+          <div className="grid md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="bg-white p-8 rounded-3xl shadow-xl border-t-8 border-blue-500">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="bg-blue-100 p-3 rounded-2xl text-blue-600"><User size={32} /></div>
+                <div>
+                  <h2 className="text-2xl font-bold">男方 (你)</h2>
+                  <p className="text-slate-400">底色：进城务工家庭的奋斗者</p>
+                </div>
+              </div>
+              <div className="space-y-4 text-slate-600 leading-relaxed">
+                <div className="flex gap-3">
+                  <span className="font-bold text-blue-600 text-nowrap">出身背景：</span>
+                  <span>父母从农村进城，靠体力与汗水换来一套房一辆车，每一分钱都带着汗水。</span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="font-bold text-blue-600 text-nowrap">核心需求：</span>
+                  <span>安全感。拒绝高杠杆带来的生活崩塌，希望在能力范围内生活。</span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="font-bold text-blue-600 text-nowrap">情感底线：</span>
+                  <span>父母辛苦攒下的 70 万是他们一辈子的积蓄，必须花得值且花得稳。</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-white p-8 rounded-3xl shadow-xl border-t-8 border-pink-500">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="bg-pink-100 p-3 rounded-2xl text-pink-600"><User size={32} /></div>
+                <div>
+                  <h2 className="text-2xl font-bold">女方 (她)</h2>
+                  <p className="text-slate-400">底色：城市富足阶层的原住民</p>
+                </div>
+              </div>
+              <div className="space-y-4 text-slate-600 leading-relaxed">
+                <div className="flex gap-3">
+                  <span className="font-bold text-pink-600 text-nowrap">出身背景：</span>
+                  <span>家境优渥，习惯了高品质的居住环境，对“平民区”没有共情基础。</span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="font-bold text-pink-600 text-nowrap">核心需求：</span>
+                  <span>身份认同。房子是生活品质的底线，无法容忍“向下俯冲”的居住感。</span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="font-bold text-pink-600 text-nowrap">逻辑偏差：</span>
+                  <span>认为“一步到位”是理所应当的，不买好的不如不买。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 2. Financial Gap Tab */}
+        {activeTab === 'financial' && (
+          <div className="bg-white p-10 rounded-3xl shadow-xl border border-slate-100 animate-in zoom-in-95 duration-500">
+            <h2 className="text-3xl font-bold mb-10 text-center flex items-center justify-center gap-3">
+              <DollarSign className="text-emerald-500 p-1 bg-emerald-100 rounded-full" size={36} /> 
+              财务鸿沟可视化
+            </h2>
+            
+            <div className="grid md:grid-cols-3 gap-8 items-center">
+              {/* Own funds */}
+              <div className="text-center p-6 bg-emerald-50 rounded-2xl border border-emerald-100">
+                <p className="text-emerald-600 font-bold text-sm uppercase tracking-wider mb-2">手头现有的</p>
+                <div className="text-4xl font-black text-emerald-700">70 万</div>
+                <p className="text-emerald-600/70 text-sm mt-2">父母全部存款 (首付)</p>
+              </div>
+
+              {/* Visualization bar */}
+              <div className="col-span-1 flex flex-col gap-4">
+                <div className="relative h-12 bg-slate-100 rounded-2xl overflow-hidden shadow-inner">
+                  <div className="h-full bg-emerald-500 transition-all duration-1000" style={{ width: '43%' }}></div>
+                  <div className="absolute inset-0 flex items-center justify-center font-bold text-xs">
+                    <span className="bg-white/80 px-2 py-1 rounded shadow-sm">缺口约 90 万 (房贷)</span>
+                  </div>
+                </div>
+                <p className="text-center text-slate-400 text-sm flex items-center justify-center gap-1">
+                  <Info size={14}/> 160万总价 vs 70万存款
+                </p>
+              </div>
+
+              {/* Target */}
+              <div className="text-center p-6 bg-red-50 rounded-2xl border border-red-100">
+                <p className="text-red-600 font-bold text-sm uppercase tracking-wider mb-2">她看中的</p>
+                <div className="text-4xl font-black text-red-700">160 万</div>
+                <p className="text-red-600/70 text-sm mt-2">高档富人区准入门槛</p>
+              </div>
+            </div>
+
+            <div className="mt-12 p-6 bg-slate-900 rounded-2xl text-white">
+              <h3 className="font-bold flex items-center gap-2 mb-4 text-orange-400">
+                <AlertTriangle size={20} /> 风险警告
+              </h3>
+              <p className="text-slate-300 leading-relaxed">
+                由于大部分资金来自男方家庭，男方承受着巨大的<span className="text-white font-bold underline decoration-orange-500">道德责任感</span>。背负 90 万贷款不仅是财务压力，更是由于这钱来自父母，你会产生“万一亏了或还不清对不起父母”的恐惧。
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* 3. Conflict Timeline with Perspective Switch */}
+        {activeTab === 'conflict' && (
+          <div className="space-y-8 animate-in fade-in duration-700">
+            <div className="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-200 gap-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600"><ArrowRightLeft size={24}/></div>
+                <p className="font-semibold text-slate-700">切换解读视角，看透冲突根源：</p>
+              </div>
+              <div className="inline-flex bg-slate-100 p-1 rounded-xl">
+                <button 
+                  onClick={() => setPerspective('him')}
+                  className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${perspective === 'him' ? 'bg-white shadow-md text-blue-600' : 'text-slate-500 hover:text-slate-800'}`}
+                >
+                  男方视角 (内心OS)
+                </button>
+                <button 
+                  onClick={() => setPerspective('her')}
+                  className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${perspective === 'her' ? 'bg-white shadow-md text-pink-600' : 'text-slate-500 hover:text-slate-800'}`}
+                >
+                  女方视角 (内心OS)
+                </button>
+              </div>
+            </div>
+
+            <div className="relative space-y-12 pl-4">
+              <div className="absolute left-8 top-0 bottom-0 w-1 bg-slate-200"></div>
+
+              {/* Event 1 */}
+              <div className="relative flex gap-8 items-start group">
+                <div className={`z-10 w-12 h-12 rounded-full border-4 border-white shadow-md flex items-center justify-center shrink-0 transition-colors ${perspective === 'him' ? 'bg-blue-500' : 'bg-pink-500'}`}>
+                  <Home className="text-white" size={20}/>
+                </div>
+                <div className="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 flex-1 hover:border-slate-300 transition-all">
+                  <h3 className="font-black text-lg mb-2">事件 A：买房方案分歧</h3>
+                  <p className="text-slate-600 italic">“我们要不先买个小的/稍微便宜点的？”</p>
+                  <div className={`mt-4 p-4 rounded-xl text-sm ${perspective === 'him' ? 'bg-blue-50 text-blue-800' : 'bg-pink-50 text-pink-800'}`}>
+                    {perspective === 'him' ? 
+                      "我在试图保护我的家庭积蓄，我也想给你个家，但我不想让生活被贷款压得透不过气。" : 
+                      "你明知道我想要的生活水准，却让我去委曲求全。你是在敷衍我的未来，不想为我努力。"}
+                  </div>
+                </div>
+              </div>
+
+              {/* Event 2 */}
+              <div className="relative flex gap-8 items-start group">
+                <div className={`z-10 w-12 h-12 rounded-full border-4 border-white shadow-md flex items-center justify-center shrink-0 transition-colors ${perspective === 'him' ? 'bg-blue-500' : 'bg-pink-500'}`}>
+                  <Flame className="text-white" size={20}/>
+                </div>
+                <div className="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 flex-1 hover:border-slate-300 transition-all">
+                  <h3 className="font-black text-lg mb-2 text-red-600">关键引爆：讨厌“平民区”</h3>
+                  <p className="text-slate-600 italic">“我讨厌那个区，如果买那我就宁愿自己租房住。”</p>
+                  <div className={`mt-4 p-4 rounded-xl text-sm ${perspective === 'him' ? 'bg-blue-50 text-blue-800 border-l-4 border-blue-500' : 'bg-pink-50 text-pink-800 border-l-4 border-pink-500'}`}>
+                    {perspective === 'him' ? 
+                      "【暴怒】那个区是我长大的地方，我父母在那里辛苦了一辈子才有了现在，你讨厌那里就是在否定我整个人。你甚至不尊重我父母的钱。" : 
+                      "【洁癖】那里的环境确实脏乱，我只是在陈述我对居住的要求。我不明白为什么你会把它上升到对你父母的不尊重。"}
+                  </div>
+                </div>
+              </div>
+
+              {/* Event 3 */}
+              <div className="relative flex gap-8 items-start group">
+                <div className={`z-10 w-12 h-12 rounded-full border-4 border-white shadow-md flex items-center justify-center shrink-0 transition-colors ${perspective === 'him' ? 'bg-blue-500' : 'bg-pink-500'}`}>
+                  <Users className="text-white" size={20}/>
+                </div>
+                <div className="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 flex-1 hover:border-slate-300 transition-all">
+                  <h3 className="font-black text-lg mb-2 text-orange-600">终极回怼：剥夺社交权力</h3>
+                  <p className="text-slate-600 italic">“既然你讨厌这里，那以后也别跟我朋友吃饭了。”</p>
+                  <div className={`mt-4 p-4 rounded-xl text-sm ${perspective === 'him' ? 'bg-blue-50 text-blue-800 border-l-4 border-blue-500' : 'bg-pink-50 text-pink-800 border-l-4 border-pink-500'}`}>
+                    {perspective === 'him' ? 
+                      "【反击】既然你看不上我长大的地方，那我的朋友（同样出身平民区）你也别见了，免得弄脏了你高贵的人设。这是我保护自尊的最后武器。" : 
+                      "【寒心】买房不成你居然拿我的社交和你的朋友来威胁我？你这是在搞小圈子排挤我吗？你太狭隘了。"}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-red-50 p-8 rounded-3xl border-2 border-red-100 mt-10">
+              <h4 className="text-xl font-bold text-red-700 flex items-center gap-2 mb-4">
+                <HeartOff size={24}/> 情感分析师建议
+              </h4>
+              <div className="grid md:grid-cols-2 gap-6 text-slate-700">
+                <p><strong>关于自尊：</strong> 你们现在吵的不是“地段”，而是“尊重”。你需要她理解你的家庭背景并非“低人一等”，而她需要你理解她的“生活底线”并非刻意刁难。</p>
+                <p><strong>关于财务：</strong> 建议让女方家也出一部分钱，或者明确婚后贷款的偿还责任。当她也需要投入大量资金时，她或许才会对“地段”和“价格”有更理性的平衡。</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+      </div>
+      
+      <footer className="mt-20 text-center text-slate-400 text-sm pb-10">
+        故事复盘完毕 · 视觉演示版
+      </footer>
+    </div>
+  );
+};
+
+export default App;

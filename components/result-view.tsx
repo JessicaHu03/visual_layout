@@ -1,4 +1,4 @@
-import { Code2, ListChecks, MonitorPlay } from "lucide-react";
+import { ListChecks, MonitorPlay } from "lucide-react";
 import type { GenerateResult } from "@/lib/types";
 
 type ResultViewProps = {
@@ -48,14 +48,6 @@ export function ResultView({ result }: ResultViewProps) {
           sandbox="allow-scripts"
           srcDoc={result.html}
         />
-      </div>
-
-      <div className="panel source-panel">
-        <div className="panel-title">
-          <Code2 aria-hidden="true" size={18} />
-          <h2>HTML Source</h2>
-        </div>
-        <pre>{result.html}</pre>
       </div>
     </section>
   );

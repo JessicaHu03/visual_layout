@@ -99,7 +99,7 @@ export function NewsCanvasGenerator() {
           {result ? <ResultView result={result} /> : null}
           {!error && !result ? (
             <div className="empty-state">
-              <p>Generated planning notes, preview, and source code will appear here.</p>
+              <p>Generated planning notes and preview will appear here.</p>
             </div>
           ) : null}
         </section>

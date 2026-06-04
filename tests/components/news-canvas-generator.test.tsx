@@ -25,6 +25,7 @@ describe("NewsCanvasGenerator", () => {
     expect(
       screen.getByRole("button", { name: /generate/i })
     ).toBeInTheDocument();
+    expect(screen.queryByText(/source code/i)).not.toBeInTheDocument();
   });
 
   it("shows a result after generation", async () => {
@@ -46,6 +47,9 @@ describe("NewsCanvasGenerator", () => {
       "sandbox",
       "allow-scripts"
     );
+    expect(
+      screen.queryByRole("heading", { name: /html source/i })
+    ).not.toBeInTheDocument();
   });
 
   it("shows API errors", async () => {
