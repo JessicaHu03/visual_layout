@@ -44,6 +44,6 @@ export function validateStoryInput(input: GenerateRequest): ValidationResult {
 
   return {
     ok: true,
-    value: { title, source, story }
+    value: { title, source, story, includeDiagnostics: input.includeDiagnostics }
   };
 }

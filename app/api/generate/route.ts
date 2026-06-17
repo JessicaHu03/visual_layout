@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { newsCanvasAgentRunner } from "@/lib/agent/news-canvas-agent";
-import { validateGeneratedHtml } from "@/lib/html-safety";
-import { parseGenerateResult } from "@/lib/parse-generate-result";
+import { runNewsCanvasPipeline } from "@/lib/pipeline/news-canvas-pipeline";
+import { PipelineError } from "@/lib/pipeline/types";
 import { validateStoryInput } from "@/lib/story-validation";
 import {
   GenerateRequestSchema,
@@ -28,27 +27,18 @@ export async function POST(request: Request) {
       return errorResponse(400, validation.error);
     }
 
-    const generated = await newsCanvasAgentRunner.generate(validation.value);
-    const parsed = parseGenerateResult(generated);
-    if (!parsed.ok) {
-      return errorResponse(502, parsed.error);
-    }
-
-    const safety = validateGeneratedHtml(parsed.value.html);
-    if (!safety.ok) {
-      return errorResponse(422, {
-        code: "UNSAFE_HTML",
-        message: "Generated HTML was blocked by the safety validator.",
-        detail: safety.reason,
-        retryable: true
-      });
-    }
+    const pipelineResult = await runNewsCanvasPipeline(validation.value);
 
     return NextResponse.json<GenerateApiResponse>({
       ok: true,
-      result: parsed.value
+      result: pipelineResult.result,
+      diagnostics: pipelineResult.diagnostics
     });
   } catch (error) {
+    if (error instanceof PipelineError) {
+      return errorResponse(error.status, error.appError);
+    }
+
     const message = error instanceof Error ? error.message : "Unknown error";
 
     if (message.includes("OPENAI_API_KEY")) {
