@@ -3,10 +3,21 @@ import { z } from "zod";
 export const GenerateRequestSchema = z.object({
   title: z.string().optional(),
   source: z.string().optional(),
-  story: z.string()
+  story: z.string(),
+  includeDiagnostics: z.boolean().optional()
 });
 
 export type GenerateRequest = z.infer<typeof GenerateRequestSchema>;
+
+export const StoryFamilySchema = z.enum([
+  "conflict-dispute",
+  "crisis-incident",
+  "policy-money",
+  "investigation-accountability",
+  "generic-fallback"
+]);
+
+export type StoryFamily = z.infer<typeof StoryFamilySchema>;
 
 export const GenerateResultSchema = z.object({
   summary: z.string().min(1),
@@ -17,6 +28,34 @@ export const GenerateResultSchema = z.object({
 });
 
 export type GenerateResult = z.infer<typeof GenerateResultSchema>;
+
+export const NewsCanvasDiagnosticsSchema = z.object({
+  storyFamily: StoryFamilySchema,
+  confidence: z.number().min(0).max(1),
+  selectedPlaybook: z.string().min(1),
+  usedFallback: z.boolean(),
+  fallbackReason: z.string().optional(),
+  evidenceCounts: z.object({
+    actors: z.number().int().min(0),
+    timelineEvents: z.number().int().min(0),
+    numbers: z.number().int().min(0),
+    claims: z.number().int().min(0),
+    quotes: z.number().int().min(0),
+    excerpts: z.number().int().min(0)
+  }),
+  repairedHtml: z.boolean(),
+  safetyFailureReason: z.string().optional(),
+  stageTimingsMs: z.object({
+    triageEvidence: z.number().min(0),
+    editorialVisualPlan: z.number().min(0),
+    htmlComposition: z.number().min(0),
+    htmlRepair: z.number().min(0).optional()
+  })
+});
+
+export type NewsCanvasDiagnostics = z.infer<
+  typeof NewsCanvasDiagnosticsSchema
+>;
 
 export type AppErrorCode =
   | "VALIDATION_ERROR"
@@ -36,6 +75,7 @@ export type AppError = {
 export type ApiSuccess = {
   ok: true;
   result: GenerateResult;
+  diagnostics?: NewsCanvasDiagnostics;
 };
 
 export type ApiFailure = {
