@@ -69,6 +69,23 @@ describe("validateGeneratedHtml", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("accepts inert generated wrapper tags", () => {
+    const result = validateGeneratedHtml(`
+      <html>
+        <body>
+          <contentpanels>
+            <storycard>
+              <h2>Key moment</h2>
+              <p>The explanation stays local to the generated view.</p>
+            </storycard>
+          </contentpanels>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
   it("accepts local controls and canvas without form submission", () => {
     const result = validateGeneratedHtml(`
       <html>
@@ -211,6 +228,20 @@ describe("validateGeneratedHtml", () => {
 
   it("rejects unsupported tags", () => {
     const result = validateGeneratedHtml(`<video src="clip.mp4"></video>`);
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("Unsupported")
+    });
+  });
+
+  it("rejects active media and resource tags even with local URLs", () => {
+    const result = validateGeneratedHtml(`
+      <picture>
+        <source srcset="clip.webp">
+        <img src="clip.jpg" alt="">
+      </picture>
+    `);
 
     expect(result).toMatchObject({
       ok: false,

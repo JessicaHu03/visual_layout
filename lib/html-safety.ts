@@ -121,6 +121,27 @@ const ALLOWED_TAGS = new Set([
   "wbr"
 ]);
 
+const BLOCKED_UNSUPPORTED_TAGS = new Set([
+  "applet",
+  "area",
+  "audio",
+  "base",
+  "embed",
+  "form",
+  "frame",
+  "frameset",
+  "iframe",
+  "link",
+  "map",
+  "object",
+  "param",
+  "picture",
+  "portal",
+  "source",
+  "track",
+  "video"
+]);
+
 const FORBIDDEN_PATTERNS = [
   {
     pattern: /<script[^>]+\bsrc\s*=/i,
@@ -200,7 +221,11 @@ function findUnsupportedTag(html: string): string | undefined {
 
   while ((match = tagPattern.exec(html)) !== null) {
     const tagName = match[1].toLowerCase();
-    if (!ALLOWED_TAGS.has(tagName)) {
+    if (ALLOWED_TAGS.has(tagName)) {
+      continue;
+    }
+
+    if (BLOCKED_UNSUPPORTED_TAGS.has(tagName)) {
       return tagName;
     }
   }
