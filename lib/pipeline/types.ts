@@ -132,9 +132,24 @@ export type HtmlComposerOutput = z.infer<typeof HtmlComposerOutputSchema>;
 
 export type PipelineInput = GenerateRequest;
 
+export type PipelineRunTrace = {
+  input: PipelineInput;
+  triage: TriageEvidenceResult;
+  selectedPlaybook: string;
+  usedFallback: boolean;
+  plan: EditorialVisualPlan;
+  composed: HtmlComposerOutput;
+  repair?: {
+    safetyFailureReason: string;
+    output: HtmlComposerOutput;
+  };
+  finalHtml: string;
+};
+
 export type PipelineResult = {
   result: GenerateResult;
   diagnostics?: NewsCanvasDiagnostics;
+  runTrace?: PipelineRunTrace;
 };
 
 export class PipelineError extends Error {

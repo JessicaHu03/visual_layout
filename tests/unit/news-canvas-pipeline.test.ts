@@ -62,10 +62,42 @@ const plan: EditorialVisualPlan = {
 
 describe("runNewsCanvasPipeline", () => {
   it("returns a result and diagnostics when requested", async () => {
+    const inputStory = "This article has enough detail. ".repeat(8);
+    const composed = {
+      summary: "Explainer",
+      editorialPlan: ["Plan"],
+      interactionPlan: ["Interaction"],
+      html: safeHtml,
+      warnings: []
+    };
     const result = await runNewsCanvasPipeline(
       {
-        story: "This article has enough detail. ".repeat(8),
+        story: inputStory,
         includeDiagnostics: true
+      },
+      {
+        triageEvidence: vi.fn().mockResolvedValue(triage),
+        editorialVisualPlan: vi.fn().mockResolvedValue(plan),
+        htmlCompose: vi.fn().mockResolvedValue(composed),
+        htmlRepair: vi.fn()
+      }
+    );
+
+    expect(result.result.html).toBe(safeHtml);
+    expect(result.diagnostics?.storyFamily).toBe("conflict-dispute");
+    expect(result.diagnostics?.selectedPlaybook).toBe("conflict-dispute");
+    expect(result.runTrace?.input.story).toBe(inputStory);
+    expect(result.runTrace?.triage.summary).toBe(triage.summary);
+    expect(result.runTrace?.plan.readerJob).toBe(plan.readerJob);
+    expect(result.runTrace?.composed.html).toBe(safeHtml);
+    expect(result.runTrace?.finalHtml).toBe(safeHtml);
+    expect(result.runTrace?.repair).toBeUndefined();
+  });
+
+  it("omits run trace when diagnostics are not requested", async () => {
+    const result = await runNewsCanvasPipeline(
+      {
+        story: "This article has enough detail. ".repeat(8)
       },
       {
         triageEvidence: vi.fn().mockResolvedValue(triage),
@@ -81,9 +113,7 @@ describe("runNewsCanvasPipeline", () => {
       }
     );
 
-    expect(result.result.html).toBe(safeHtml);
-    expect(result.diagnostics?.storyFamily).toBe("conflict-dispute");
-    expect(result.diagnostics?.selectedPlaybook).toBe("conflict-dispute");
+    expect(result.runTrace).toBeUndefined();
   });
 
   it("uses generic fallback diagnostics for low confidence", async () => {
@@ -143,6 +173,12 @@ describe("runNewsCanvasPipeline", () => {
     expect(repair).toHaveBeenCalledTimes(1);
     expect(result.result.html).toBe(safeHtml);
     expect(result.diagnostics?.repairedHtml).toBe(true);
+    expect(result.runTrace?.composed.html).toContain("example.com");
+    expect(result.runTrace?.repair?.safetyFailureReason).toContain(
+      "external script"
+    );
+    expect(result.runTrace?.repair?.output.html).toBe(safeHtml);
+    expect(result.runTrace?.finalHtml).toBe(safeHtml);
   });
 
   it("throws UNSAFE_HTML when repair remains unsafe", async () => {

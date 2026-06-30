@@ -13,6 +13,66 @@ const successResponse = {
   }
 };
 
+const runTrace = {
+  input: {
+    story: "This article has enough detail. ".repeat(8),
+    includeDiagnostics: true
+  },
+  triage: {
+    storyFamily: "conflict-dispute",
+    beat: "housing",
+    sensitivity: "medium",
+    confidence: 0.9,
+    useFallback: false,
+    summary: "A housing dispute escalated.",
+    actors: [{ name: "Buyer", role: "prospective owner" }],
+    timelineEvents: [{ label: "Argument escalated", evidenceIds: ["ex1"] }],
+    numbers: [],
+    claims: [],
+    quotes: [],
+    unknowns: [],
+    sourceCaveats: [],
+    excerpts: [
+      {
+        id: "ex1",
+        sourceLabel: "Story",
+        text: "The argument escalated.",
+        purpose: "timeline",
+        evidenceIds: ["ex1"]
+      }
+    ]
+  },
+  selectedPlaybook: "conflict-dispute",
+  usedFallback: false,
+  plan: {
+    readerJob: "Understand the dispute",
+    thesis: "The dispute is about risk.",
+    sectionOrder: [
+      {
+        id: "s1",
+        title: "What happened",
+        purpose: "Context",
+        evidenceIds: ["ex1"]
+      }
+    ],
+    modules: [
+      {
+        id: "m1",
+        type: "timeline",
+        title: "Escalation",
+        purpose: "Show sequence",
+        evidenceIds: ["ex1"]
+      }
+    ],
+    colorSemantics: [{ token: "blue", meaning: "Buyer perspective" }],
+    interactionPlan: ["Reveal timeline details"],
+    omissions: [],
+    warnings: []
+  },
+  composed: successResponse.result,
+  finalHtml: successResponse.result.html
+};
+
 describe("NewsCanvasGenerator", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -96,7 +156,8 @@ describe("NewsCanvasGenerator", () => {
             editorialVisualPlan: 1,
             htmlComposition: 1
           }
-        }
+        },
+        runTrace
       })
     } as Response);
 
@@ -118,5 +179,29 @@ describe("NewsCanvasGenerator", () => {
     expect(
       await screen.findByRole("button", { name: /reviewer diagnostics/i })
     ).toBeInTheDocument();
+  });
+
+  it("displays an expandable run trace when diagnostics include trace data", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ...successResponse,
+        runTrace
+      })
+    } as Response);
+
+    render(<NewsCanvasGenerator />);
+    fireEvent.change(screen.getByLabelText(/^Story$/i), {
+      target: { value: runTrace.input.story }
+    });
+    fireEvent.click(screen.getByRole("button", { name: /generate/i }));
+
+    fireEvent.click(await screen.findByRole("button", { name: /run trace/i }));
+
+    expect(screen.getByText(/input request/i)).toBeInTheDocument();
+    expect(screen.getByText(/triage \/ evidence/i)).toBeInTheDocument();
+    expect(screen.getByText(/final html/i)).toBeInTheDocument();
+    expect(screen.getByText(/A housing dispute escalated/i)).toBeInTheDocument();
+    expect(screen.queryByText(/allow-scripts/i)).not.toBeInTheDocument();
   });
 });

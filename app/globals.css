@@ -255,6 +255,29 @@ button:disabled {
   grid-column: 1 / -1;
 }
 
+.trace-panel {
+  margin-top: 18px;
+}
+
+.trace-sections {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.trace-block {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.trace-block h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
 .benchmark-shell {
   display: grid;
   gap: 18px;

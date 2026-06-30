@@ -32,7 +32,8 @@ export async function POST(request: Request) {
     return NextResponse.json<GenerateApiResponse>({
       ok: true,
       result: pipelineResult.result,
-      diagnostics: pipelineResult.diagnostics
+      diagnostics: pipelineResult.diagnostics,
+      runTrace: pipelineResult.runTrace
     });
   } catch (error) {
     if (error instanceof PipelineError) {

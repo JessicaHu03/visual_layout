@@ -10,6 +10,7 @@ import type {
   GenerateResult,
   NewsCanvasDiagnostics
 } from "@/lib/types";
+import type { PipelineRunTrace } from "@/lib/pipeline/types";
 
 export function NewsCanvasGenerator() {
   const [title, setTitle] = useState("");
@@ -19,6 +20,7 @@ export function NewsCanvasGenerator() {
   const [result, setResult] = useState<GenerateResult | null>(null);
   const [diagnostics, setDiagnostics] =
     useState<NewsCanvasDiagnostics | null>(null);
+  const [runTrace, setRunTrace] = useState<PipelineRunTrace | null>(null);
   const [error, setError] = useState<AppError | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -28,6 +30,7 @@ export function NewsCanvasGenerator() {
     setError(null);
     setResult(null);
     setDiagnostics(null);
+    setRunTrace(null);
 
     try {
       const response = await fetch("/api/generate", {
@@ -44,6 +47,7 @@ export function NewsCanvasGenerator() {
 
       setResult(body.result);
       setDiagnostics(body.diagnostics ?? null);
+      setRunTrace(body.runTrace ?? null);
     } catch {
       setError({
         code: "UNKNOWN_ERROR",
@@ -116,6 +120,7 @@ export function NewsCanvasGenerator() {
             <ResultView
               result={result}
               diagnostics={diagnostics ?? undefined}
+              runTrace={runTrace ?? undefined}
             />
           ) : null}
           {!error && !result ? (

@@ -1,13 +1,16 @@
 import { ListChecks, MonitorPlay } from "lucide-react";
 import { DiagnosticsPanel } from "@/components/diagnostics-panel";
+import { RunTracePanel } from "@/components/run-trace-panel";
+import type { PipelineRunTrace } from "@/lib/pipeline/types";
 import type { GenerateResult, NewsCanvasDiagnostics } from "@/lib/types";
 
 type ResultViewProps = {
   result: GenerateResult;
   diagnostics?: NewsCanvasDiagnostics;
+  runTrace?: PipelineRunTrace;
 };
 
-export function ResultView({ result, diagnostics }: ResultViewProps) {
+export function ResultView({ result, diagnostics, runTrace }: ResultViewProps) {
   return (
     <>
       <section className="result-grid" aria-label="Generated canvas result">
@@ -54,6 +57,7 @@ export function ResultView({ result, diagnostics }: ResultViewProps) {
         </div>
       </section>
       {diagnostics ? <DiagnosticsPanel diagnostics={diagnostics} /> : null}
+      {runTrace ? <RunTracePanel trace={runTrace} /> : null}
     </>
   );
 }

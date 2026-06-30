@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { PipelineRunTrace } from "@/lib/pipeline/types";
 
 export const GenerateRequestSchema = z.object({
   title: z.string().optional(),
@@ -76,6 +77,7 @@ export type ApiSuccess = {
   ok: true;
   result: GenerateResult;
   diagnostics?: NewsCanvasDiagnostics;
+  runTrace?: PipelineRunTrace;
 };
 
 export type ApiFailure = {

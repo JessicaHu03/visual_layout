@@ -83,6 +83,73 @@ describe("POST /api/generate", () => {
           editorialVisualPlan: 1,
           htmlComposition: 1
         }
+      },
+      runTrace: {
+        input: {
+          story: "This article has enough detail. ".repeat(8),
+          includeDiagnostics: true
+        },
+        triage: {
+          storyFamily: "conflict-dispute",
+          beat: "housing",
+          sensitivity: "medium",
+          confidence: 0.9,
+          useFallback: false,
+          summary: "A housing dispute escalated.",
+          actors: [{ name: "Buyer", role: "prospective owner" }],
+          timelineEvents: [
+            { label: "Argument escalated", evidenceIds: ["ex1"] }
+          ],
+          numbers: [],
+          claims: [],
+          quotes: [],
+          unknowns: [],
+          sourceCaveats: [],
+          excerpts: [
+            {
+              id: "ex1",
+              sourceLabel: "Story",
+              text: "The argument escalated.",
+              purpose: "timeline",
+              evidenceIds: ["ex1"]
+            }
+          ]
+        },
+        selectedPlaybook: "conflict-dispute",
+        usedFallback: false,
+        plan: {
+          readerJob: "Understand the dispute",
+          thesis: "The dispute is about risk.",
+          sectionOrder: [
+            {
+              id: "s1",
+              title: "What happened",
+              purpose: "Context",
+              evidenceIds: ["ex1"]
+            }
+          ],
+          modules: [
+            {
+              id: "m1",
+              type: "timeline",
+              title: "Escalation",
+              purpose: "Show sequence",
+              evidenceIds: ["ex1"]
+            }
+          ],
+          colorSemantics: [{ token: "blue", meaning: "Buyer perspective" }],
+          interactionPlan: ["Reveal timeline details"],
+          omissions: [],
+          warnings: []
+        },
+        composed: {
+          summary: "Explainer",
+          editorialPlan: ["Plan"],
+          interactionPlan: ["Interaction"],
+          html: safeHtml,
+          warnings: []
+        },
+        finalHtml: safeHtml
       }
     });
 
@@ -99,6 +166,9 @@ describe("POST /api/generate", () => {
 
     expect(response.status).toBe(200);
     expect(body.diagnostics.storyFamily).toBe("conflict-dispute");
+    expect(body.runTrace.input.includeDiagnostics).toBe(true);
+    expect(body.runTrace.triage.summary).toBe("A housing dispute escalated.");
+    expect(body.runTrace.finalHtml).toBe(safeHtml);
   });
 
   it("surfaces pipeline errors", async () => {

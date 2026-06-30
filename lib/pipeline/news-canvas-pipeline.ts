@@ -11,6 +11,7 @@ import {
   type HtmlComposerOutput,
   type PipelineInput,
   type PipelineResult,
+  type PipelineRunTrace,
   type TriageEvidenceResult
 } from "@/lib/pipeline/types";
 
@@ -108,6 +109,17 @@ export async function runNewsCanvasPipeline(
       },
       diagnostics: input.includeDiagnostics
         ? buildDiagnostics(triage, playbook.id, usedFallback, false, timings)
+        : undefined,
+      runTrace: input.includeDiagnostics
+        ? buildRunTrace({
+            input,
+            triage,
+            selectedPlaybook: playbook.id,
+            usedFallback,
+            plan,
+            composed: parsed.value,
+            finalHtml: parsed.value.html
+          })
         : undefined
     };
   }
@@ -154,6 +166,21 @@ export async function runNewsCanvasPipeline(
           timings,
           firstSafety.reason
         )
+      : undefined,
+    runTrace: input.includeDiagnostics
+      ? buildRunTrace({
+          input,
+          triage,
+          selectedPlaybook: playbook.id,
+          usedFallback,
+          plan,
+          composed: parsed.value,
+          repair: {
+            safetyFailureReason: firstSafety.reason,
+            output: repairedParsed.value
+          },
+          finalHtml: repairedParsed.value.html
+        })
       : undefined
   };
 }
@@ -199,4 +226,8 @@ function buildDiagnostics(
     safetyFailureReason,
     stageTimingsMs
   };
+}
+
+function buildRunTrace(trace: PipelineRunTrace): PipelineRunTrace {
+  return trace;
 }
