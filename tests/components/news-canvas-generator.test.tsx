@@ -71,4 +71,52 @@ describe("NewsCanvasGenerator", () => {
       expect(screen.getByText("Story is too short.")).toBeInTheDocument();
     });
   });
+
+  it("requests and displays reviewer diagnostics when enabled", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ...successResponse,
+        diagnostics: {
+          storyFamily: "conflict-dispute",
+          confidence: 0.9,
+          selectedPlaybook: "conflict-dispute",
+          usedFallback: false,
+          evidenceCounts: {
+            actors: 1,
+            timelineEvents: 1,
+            numbers: 0,
+            claims: 0,
+            quotes: 0,
+            excerpts: 1
+          },
+          repairedHtml: false,
+          stageTimingsMs: {
+            triageEvidence: 1,
+            editorialVisualPlan: 1,
+            htmlComposition: 1
+          }
+        }
+      })
+    } as Response);
+
+    render(<NewsCanvasGenerator />);
+    fireEvent.click(screen.getByLabelText(/reviewer diagnostics/i));
+    fireEvent.change(screen.getByLabelText(/^Story$/i), {
+      target: { value: "This article has enough detail. ".repeat(8) }
+    });
+    fireEvent.click(screen.getByRole("button", { name: /generate/i }));
+
+    await waitFor(() => {
+      expect(globalThis.fetch).toHaveBeenCalledWith(
+        "/api/generate",
+        expect.objectContaining({
+          body: expect.stringContaining('"includeDiagnostics":true')
+        })
+      );
+    });
+    expect(
+      await screen.findByRole("button", { name: /reviewer diagnostics/i })
+    ).toBeInTheDocument();
+  });
 });
