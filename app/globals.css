@@ -192,6 +192,54 @@ button:disabled {
   grid-column: 1 / -1;
 }
 
+.diagnostics-panel {
+  margin-top: 18px;
+}
+
+.diagnostics-toggle {
+  width: 100%;
+  min-height: 38px;
+  justify-content: flex-start;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+}
+
+.diagnostics-toggle:hover {
+  color: var(--accent);
+  background: transparent;
+}
+
+.diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.diagnostics-grid div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.diagnostics-grid strong {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.diagnostics-grid span {
+  overflow-wrap: anywhere;
+}
+
+.diagnostics-wide {
+  grid-column: 1 / -1;
+}
+
 pre {
   max-height: 380px;
   overflow: auto;
