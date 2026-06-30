@@ -61,6 +61,14 @@ describe("validateGeneratedHtml", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("accepts singular detail containers as inert generated markup", () => {
+    const result = validateGeneratedHtml(
+      `<html><body><detail><summary>Context</summary><p>More detail.</p></detail></body></html>`
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
   it("accepts local controls and canvas without form submission", () => {
     const result = validateGeneratedHtml(`
       <html>

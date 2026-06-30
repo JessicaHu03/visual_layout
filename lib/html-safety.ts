@@ -36,6 +36,7 @@ const ALLOWED_TAGS = new Set([
   "defs",
   "del",
   "desc",
+  "detail",
   "details",
   "dfn",
   "dialog",
