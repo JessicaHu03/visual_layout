@@ -103,6 +103,7 @@ label {
 }
 
 input,
+select,
 textarea {
   width: 100%;
   border: 1px solid var(--line);
@@ -111,6 +112,7 @@ textarea {
   background: #fff;
 }
 
+select,
 input {
   min-height: 40px;
   padding: 8px 10px;
@@ -253,6 +255,44 @@ button:disabled {
   grid-column: 1 / -1;
 }
 
+.benchmark-shell {
+  display: grid;
+  gap: 18px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.benchmark-controls {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.benchmark-column h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.benchmark-column iframe {
+  width: 100%;
+  min-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
 pre {
   max-height: 380px;
   overflow: auto;
@@ -298,7 +338,9 @@ pre {
   }
 
   .workspace,
-  .result-grid {
+  .result-grid,
+  .benchmark-grid,
+  .benchmark-controls {
     grid-template-columns: 1fr;
   }
 

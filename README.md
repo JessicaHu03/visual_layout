@@ -1,6 +1,7 @@
 # Hosted News Canvas Generator
 
-A hosted Next.js app that turns a pasted news story into a one-shot interactive HTML explainer.
+A hosted Next.js app that turns a pasted news story into a staged interactive
+HTML explainer with optional reviewer diagnostics.
 
 ## Setup
 
@@ -18,6 +19,18 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+## Benchmark Review
+
+The normal app uses the staged news canvas pipeline. To compare it against the
+old one-shot agent, set:
+
+```bash
+ENABLE_NEWS_CANVAS_BENCHMARK=true
+```
+
+Then start the app and open `/benchmark`. The benchmark route is disabled unless
+this flag is set.
 
 ## Verification
 
