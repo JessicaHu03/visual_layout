@@ -1,6 +1,7 @@
 import {
   formatEvidenceForPrompt,
-  formatPlanForPrompt
+  formatPlanForPrompt,
+  SOURCE_LANGUAGE_INSTRUCTION
 } from "@/lib/pipeline/prompts/shared";
 import type {
   EditorialVisualPlan,
@@ -18,6 +19,7 @@ export function buildHtmlRepairPrompt(input: {
     "Remove or replace unsafe constructs. Do not add new external dependencies or new facts.",
     "Preserve the planned editorial structure and interactions where possible.",
     "Return only the structured output requested by the schema.",
+    SOURCE_LANGUAGE_INSTRUCTION,
     "",
     `Safety failure:\n${input.safetyFailureReason}`,
     "",

@@ -3,6 +3,9 @@ import type {
   TriageEvidenceResult
 } from "@/lib/pipeline/types";
 
+export const SOURCE_LANGUAGE_INSTRUCTION =
+  "Preserve language: all user-visible text you write must use the same language as the source story. Do not translate to English unless the source story is English.";
+
 export function formatEvidenceForPrompt(
   triage: TriageEvidenceResult
 ): string {

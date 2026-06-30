@@ -1,4 +1,7 @@
-import { formatEvidenceForPrompt } from "@/lib/pipeline/prompts/shared";
+import {
+  formatEvidenceForPrompt,
+  SOURCE_LANGUAGE_INSTRUCTION
+} from "@/lib/pipeline/prompts/shared";
 import type { TriageEvidenceResult } from "@/lib/pipeline/types";
 
 export function buildEditorialVisualPlannerPrompt(input: {
@@ -10,6 +13,7 @@ export function buildEditorialVisualPlannerPrompt(input: {
     "Use only the extracted evidence provided here.",
     "Every planned section and module must include evidence IDs.",
     "Return only the structured output requested by the schema.",
+    SOURCE_LANGUAGE_INSTRUCTION,
     "",
     `Playbook instructions:\n${input.playbookInstructions}`,
     "",

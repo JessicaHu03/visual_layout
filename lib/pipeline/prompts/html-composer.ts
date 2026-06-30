@@ -1,6 +1,7 @@
 import {
   formatEvidenceForPrompt,
-  formatPlanForPrompt
+  formatPlanForPrompt,
+  SOURCE_LANGUAGE_INSTRUCTION
 } from "@/lib/pipeline/prompts/shared";
 import type {
   EditorialVisualPlan,
@@ -19,6 +20,7 @@ export function buildHtmlComposerPrompt(input: {
     "Use inline CSS and inline JavaScript only.",
     "Do not use external scripts, stylesheets, images, fonts, network requests, forms, storage APIs, popups, or top-window navigation.",
     "Return only the structured output requested by the schema.",
+    SOURCE_LANGUAGE_INSTRUCTION,
     "",
     `Playbook instructions:\n${input.playbookInstructions}`,
     "",
