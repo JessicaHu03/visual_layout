@@ -33,6 +33,14 @@ describe("validateGeneratedHtml", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("accepts simple line breaks", () => {
+    const result = validateGeneratedHtml(
+      `<html><body><p>First line<br>Second line</p></body></html>`
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
   it("rejects external scripts", () => {
     const result = validateGeneratedHtml(
       `<script src="https://example.com/app.js"></script>`

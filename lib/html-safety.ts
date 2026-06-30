@@ -13,6 +13,7 @@ const ALLOWED_TAGS = new Set([
   "a",
   "article",
   "body",
+  "br",
   "button",
   "caption",
   "circle",
