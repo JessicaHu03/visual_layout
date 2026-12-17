@@ -89,7 +89,21 @@ label {
   font-weight: 700;
 }
 
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.checkbox-label input {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--accent);
+}
+
 input,
+select,
 textarea {
   width: 100%;
   border: 1px solid var(--line);
@@ -98,6 +112,7 @@ textarea {
   background: #fff;
 }
 
+select,
 input {
   min-height: 40px;
   padding: 8px 10px;
@@ -192,6 +207,115 @@ button:disabled {
   grid-column: 1 / -1;
 }
 
+.diagnostics-panel {
+  margin-top: 18px;
+}
+
+.diagnostics-toggle {
+  width: 100%;
+  min-height: 38px;
+  justify-content: flex-start;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+}
+
+.diagnostics-toggle:hover {
+  color: var(--accent);
+  background: transparent;
+}
+
+.diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.diagnostics-grid div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.diagnostics-grid strong {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.diagnostics-grid span {
+  overflow-wrap: anywhere;
+}
+
+.diagnostics-wide {
+  grid-column: 1 / -1;
+}
+
+.trace-panel {
+  margin-top: 18px;
+}
+
+.trace-sections {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.trace-block {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.trace-block h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.benchmark-shell {
+  display: grid;
+  gap: 18px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.benchmark-controls {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.benchmark-column h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.benchmark-column iframe {
+  width: 100%;
+  min-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
 pre {
   max-height: 380px;
   overflow: auto;
@@ -237,7 +361,9 @@ pre {
   }
 
   .workspace,
-  .result-grid {
+  .result-grid,
+  .benchmark-grid,
+  .benchmark-controls {
     grid-template-columns: 1fr;
   }
 

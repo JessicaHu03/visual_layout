@@ -33,6 +33,97 @@ describe("validateGeneratedHtml", () => {
     expect(result.ok).toBe(true);
   });
 
+  it("accepts simple line breaks", () => {
+    const result = validateGeneratedHtml(
+      `<html><body><p>First line<br>Second line</p></body></html>`
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts common semantic and formatting tags", () => {
+    const result = validateGeneratedHtml(`
+      <html>
+        <body>
+          <aside>
+            <blockquote>
+              <p><cite>Agency report</cite> filed on <time>2026-06-30</time>.</p>
+            </blockquote>
+          </aside>
+          <hr>
+          <dl><dt>Impact</dt><dd><mark>High</mark></dd></dl>
+          <details><summary>Method</summary><pre><code>No external data</code></pre></details>
+          <p>CO<sub>2</sub> and 10<sup>th</sup> percentile</p>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts singular detail containers as inert generated markup", () => {
+    const result = validateGeneratedHtml(
+      `<html><body><detail><summary>Context</summary><p>More detail.</p></detail></body></html>`
+    );
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts inert generated wrapper tags", () => {
+    const result = validateGeneratedHtml(`
+      <html>
+        <body>
+          <contentpanels>
+            <storycard>
+              <h2>Key moment</h2>
+              <p>The explanation stays local to the generated view.</p>
+            </storycard>
+          </contentpanels>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts local controls and canvas without form submission", () => {
+    const result = validateGeneratedHtml(`
+      <html>
+        <body>
+          <label for="view">View</label>
+          <select id="view"><optgroup label="Modes"><option>Timeline</option></optgroup></select>
+          <textarea readonly>Reporter note</textarea>
+          <output>Ready</output>
+          <canvas id="chart" width="320" height="180"></canvas>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
+  it("accepts static SVG definitions and gradients", () => {
+    const result = validateGeneratedHtml(`
+      <html>
+        <body>
+          <svg viewBox="0 0 100 100">
+            <desc>Simple status marker</desc>
+            <defs>
+              <linearGradient id="status" x1="0" x2="1">
+                <stop offset="0%" stop-color="#0b6f6a"></stop>
+                <stop offset="100%" stop-color="#17202a"></stop>
+              </linearGradient>
+              <clipPath id="clip"><rect width="100" height="100"></rect></clipPath>
+            </defs>
+            <ellipse cx="50" cy="50" rx="40" ry="20" fill="url(#status)"></ellipse>
+          </svg>
+        </body>
+      </html>
+    `);
+
+    expect(result.ok).toBe(true);
+  });
+
   it("rejects external scripts", () => {
     const result = validateGeneratedHtml(
       `<script src="https://example.com/app.js"></script>`
@@ -137,6 +228,20 @@ describe("validateGeneratedHtml", () => {
 
   it("rejects unsupported tags", () => {
     const result = validateGeneratedHtml(`<video src="clip.mp4"></video>`);
+
+    expect(result).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining("Unsupported")
+    });
+  });
+
+  it("rejects active media and resource tags even with local URLs", () => {
+    const result = validateGeneratedHtml(`
+      <picture>
+        <source srcset="clip.webp">
+        <img src="clip.jpg" alt="">
+      </picture>
+    `);
 
     expect(result).toMatchObject({
       ok: false,
